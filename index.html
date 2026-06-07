@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>姥姥的树·第一届考试·入门级</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: #ffffff;
+  color: #333;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ====== 开始页 ====== */
+#startScreen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 0;
+}
+
+.start-icon {
+  font-size: 64px;
+  margin-bottom: 32px;
+}
+
+.start-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #7e614e;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.start-subtitle {
+  font-size: 15px;
+  color: #888;
+  margin-bottom: 36px;
+  line-height: 1.8;
+}
+
+.start-subtitle span {
+  display: inline-block;
+  background: #d8e9d0;
+  color: #518737;
+  padding: 4px 12px;
+  border-radius: 12px;
+  margin: 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 14px 36px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: #f29144;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(242,145,68,0.35);
+}
+
+.btn-primary:hover { background: #e07d2e; }
+
+.btn-nav {
+  background: #fff;
+  color: #518737;
+  border: 2px solid #518737;
+  padding: 10px 24px;
+  font-size: 15px;
+}
+
+.btn-nav:hover { background: #d8e9d0; }
+.btn-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.btn-submit {
+  background: #f29144;
+  color: #fff;
+  padding: 10px 28px;
+  font-size: 15px;
+}
+
+.btn-submit:hover { background: #e07d2e; }
+
+.btn-restart {
+  background: #7e614e;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(126,97,78,0.3);
+}
+
+.btn-restart:hover { background: #6b5240; }
+
+.btn-review {
+  background: #fff;
+  color: #f29144;
+  border: 2px solid #f29144;
+}
+
+.btn-review:hover { background: #fff5ed; }
+
+.btn-back {
+  background: #fff;
+  color: #7e614e;
+  border: 2px solid #7e614e;
+  padding: 10px 20px;
+  font-size: 14px;
+}
+
+.btn-back:hover { background: #f5f0eb; }
+
+/* ====== 答题页 ====== */
+#quizScreen { display: none; flex: 1; flex-direction: column; }
+
+/* 顶部栏 */
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.quiz-counter {
+  font-size: 16px;
+  font-weight: 600;
+  color: #7e614e;
+}
+
+.quiz-type-badge {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 10px;
+  letter-spacing: 0.5px;
+}
+
+.badge-judge { background: #d8e9d0; color: #518737; }
+.badge-single { background: #d8e9d0; color: #518737; }
+.badge-multiple { background: #fde4cf; color: #f29144; }
+
+/* 进度条 */
+.progress-wrap {
+  width: 100%;
+  height: 6px;
+  background: #eee;
+  border-radius: 3px;
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: #518737;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* 题目卡片 */
+.question-card {
+  background: #d8e9d0;
+  border-radius: 16px;
+  padding: 32px 28px;
+  margin-bottom: 28px;
+  flex-shrink: 0;
+}
+
+.question-text {
+  font-size: 17px;
+  font-weight: 600;
+  color: #333;
+  line-height: 2.0;
+}
+
+/* 选项列表 */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #fff;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.option-item:active { transform: scale(0.985); }
+
+.option-item.selected {
+  background: #518737;
+  border-color: #518737;
+  color: #fff;
+}
+
+.option-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #eee;
+  color: #666;
+  font-weight: 700;
+  font-size: 13px;
+  margin-right: 12px;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.option-item.selected .option-letter {
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+}
+
+/* 多选的选中标记不同：方形 */
+.option-item.multi-select .option-letter {
+  border-radius: 6px;
+}
+
+.option-text { flex: 1; }
+
+/* 底部导航 */
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  margin-top: auto;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.quiz-nav-left { display: flex; gap: 8px; }
+.quiz-nav-right { display: flex; gap: 8px; }
+
+/* ====== 结果页 ====== */
+#resultScreen { display: none; flex: 1; flex-direction: column; padding-top: 20px; }
+#reviewScreen { display: none; flex: 1; flex-direction: column; padding-top: 20px; }
+
+.result-header {
+  text-align: center;
+  padding: 32px 20px;
+  background: #d8e9d0;
+  border-radius: 16px;
+  margin-bottom: 32px;
+}
+
+.result-score {
+  font-size: 64px;
+  font-weight: 800;
+  color: #518737;
+  line-height: 1;
+}
+
+.result-score-unit {
+  font-size: 24px;
+  font-weight: 600;
+  color: #518737;
+}
+
+.result-label {
+  font-size: 15px;
+  color: #7e614e;
+  margin-top: 8px;
+}
+
+.result-grade {
+  display: inline-block;
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 12px;
+  padding: 6px 20px;
+  border-radius: 20px;
+}
+
+.grade-great { background: #518737; color: #fff; }
+.grade-good { background: #d8e9d0; color: #518737; }
+.grade-ok { background: #f29144; color: #fff; }
+.grade-low { background: #eee; color: #999; }
+
+/* 逐题回顾 */
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.review-item {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.2s ease;
+}
+
+.review-item.correct { border-left: 4px solid #518737; }
+.review-item.wrong { border-left: 4px solid #e74c3c; }
+
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.review-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: #999;
+}
+
+.review-icon {
+  font-size: 18px;
+  margin-left: auto;
+}
+
+.review-q {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.review-info {
+  font-size: 13px;
+  color: #888;
+  line-height: 1.6;
+}
+
+.review-info .correct-answer { color: #518737; font-weight: 600; }
+.review-info .wrong-answer { color: #e74c3c; text-decoration: line-through; }
+
+/* ====== 弹窗遮罩 ====== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.show { display: flex; }
+
+.modal-box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 24px;
+  margin: 20px;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.modal-text {
+  font-size: 16px;
+  color: #888;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.modal-text strong { color: #f29144; }
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn-cancel {
+  background: #eee;
+  color: #666;
+}
+
+.btn-cancel:hover { background: #ddd; }
+
+.btn-confirm {
+  background: #f29144;
+  color: #fff;
+}
+
+.btn-confirm:hover { background: #e07d2e; }
+
+/* ====== 响应式 ====== */
+@media (max-width: 480px) {
+  .start-title { font-size: 24px; }
+  .question-text { font-size: 16px; }
+  .option-item { padding: 12px 14px; font-size: 14px; }
+  .quiz-nav { flex-wrap: wrap; gap: 8px; }
+  .result-score { font-size: 52px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ==================== 开始页 ==================== -->
+  <div id="startScreen">
+    <div class="start-icon">🌳</div>
+    <h1 class="start-title">姥姥的树·第一届考试·入门级</h1>
+    <p class="start-subtitle">
+      共 <span>25 题</span> · 满分 <span>100 分</span><br>
+      判断 · 单选 · 多选
+    </p>
+    <button class="btn btn-primary" onclick="startQuiz()">开始考试</button>
+  </div>
+
+  <!-- ==================== 答题页 ==================== -->
+  <div id="quizScreen">
+    <div class="quiz-header">
+      <span class="quiz-counter" id="quizCounter">第 1/25 题</span>
+      <span class="quiz-type-badge" id="quizTypeBadge">判断</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+    </div>
+    <div class="question-card">
+      <div class="question-text" id="questionText"></div>
+    </div>
+    <div class="options-list" id="optionsList"></div>
+    <div class="quiz-nav">
+      <div class="quiz-nav-left">
+        <button class="btn btn-nav" id="btnPrev" onclick="prevQuestion()">◀ 上一题</button>
+      </div>
+      <div class="quiz-nav-right">
+        <button class="btn btn-nav" id="btnNext" onclick="nextQuestion()">下一题 ▶</button>
+        <button class="btn btn-submit" onclick="confirmSubmit()">交卷</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 结果页（仅分数） ==================== -->
+  <div id="resultScreen">
+    <div class="result-header">
+      <div style="font-size:14px;color:#7e614e;margin-bottom:4px;">你的得分</div>
+      <span class="result-score" id="resultScore">0</span>
+      <span class="result-score-unit">分</span>
+      <div class="result-label" id="resultStats"></div>
+      <div class="result-grade" id="resultGrade"></div>
+    </div>
+    <div style="text-align:center;padding-top:16px;display:flex;flex-direction:column;gap:14px;align-items:center;">
+      <button class="btn btn-review" id="btnReviewWrong" onclick="showReview()">查看错题</button>
+      <button class="btn btn-restart" onclick="restartQuiz()">重新开始</button>
+    </div>
+  </div>
+
+  <!-- ==================== 错题回顾页 ==================== -->
+  <div id="reviewScreen">
+    <div style="margin-bottom:20px;">
+      <button class="btn btn-back" onclick="backToScore()">◀ 返回分数</button>
+    </div>
+    <h3 style="font-size:17px;color:#7e614e;margin-bottom:16px;" id="reviewTitle"></h3>
+    <div class="review-list" id="reviewList"></div>
+    <div style="text-align:center;padding-bottom:40px;padding-top:12px;">
+      <button class="btn btn-restart" onclick="restartQuiz()">重新开始</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== 交卷确认弹窗 ==================== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-title">确定要交卷吗？</div>
+    <div class="modal-text" id="modalText"></div>
+    <div class="modal-buttons">
+      <button class="btn btn-cancel" onclick="closeModal()">继续答题</button>
+      <button class="btn btn-confirm" onclick="submitQuiz()">确定交卷</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== 题目数据 ====================
+// ✅ 已从题目文字中移除，正确答案存储在 answer 数组中
+const questions = [
+  // ---- 判断题 (1-8) ----
+  {
+    id: 1, type: 'judge',
+    question: '社会主义女权和激进女权都认同父权制的概念。',
+    options: ['是', '否'],
+    answer: [0]
+  },
+  {
+    id: 2, type: 'judge',
+    question: '对女性主义电影的批评，是在抑制女性主义的表达。',
+    options: ['是', '否'],
+    answer: [1]
+  },
+  {
+    id: 3, type: 'judge',
+    question: '全然支持女权立场的男性真实存在。',
+    options: ['是', '否'],
+    answer: [1]
+  },
+  {
+    id: 4, type: 'judge',
+    question: '女性创作者也可能在无意识中再生产男性凝视结构。',
+    options: ['是', '否'],
+    answer: [0]
+  },
+  {
+    id: 5, type: 'judge',
+    question: 'lesfem（lf，女同女权主义）和radfem（rf，激进女权主义）是对立关系。',
+    options: ['是', '否'],
+    answer: [1]
+  },
+  {
+    id: 6, type: 'judge',
+    question: '政治女同等同于女同女权。',
+    options: ['是', '否'],
+    answer: [1]
+  },
+  {
+    id: 7, type: 'judge',
+    question: '激进女权对色情和性产业的讨论，催生了性工作合法制度。',
+    options: ['是', '否'],
+    answer: [1]
+  },
+  {
+    id: 8, type: 'judge',
+    question: '在现有的性别权力关系下，激进女权认为并不存在真正的"女性凝视"。',
+    options: ['是', '否'],
+    answer: [0]
+  },
+  // ---- 单选题 (9-18) ----
+  {
+    id: 9, type: 'single',
+    question: '"姥姥的树"官方小组简称是：',
+    options: ['姥组', '树组', '以上两者都可以', '无官方简称'],
+    answer: [0]
+  },
+  {
+    id: 10, type: 'single',
+    question: '激进女权主义与自由主义女权主义最根本的分歧在于：',
+    options: [
+      '是否支持女性参政议政',
+      '是否承认性别压迫的存在',
+      '对压迫根源的不同判断',
+      '对女性权利的不同立场'
+    ],
+    answer: [2]
+  },
+  {
+    id: 11, type: 'single',
+    question: '下列哪个概念最能体现激进女权主义对"私领域"的政治化分析？',
+    options: ['性政治', '第二轮班', '薪酬差距', '玻璃天花板'],
+    answer: [0]
+  },
+  {
+    id: 12, type: 'single',
+    question: '对于"物化"女性，最贴切的行为是：',
+    options: [
+      '鼓励女性的性感着装',
+      '夸奖女性是香软小蛋糕',
+      '默认女性不懂军事政治',
+      '赞美女性的生育能力'
+    ],
+    answer: [1]
+  },
+  {
+    id: 13, type: 'single',
+    question: '一位女性自诩女性主义，一对一帮扶山村女童，定期捐赠卫生巾，宣教女性生理知识，反对某些对不够进步的女性的批评，她最可能是：',
+    options: ['激进女权', '自由主义女权', '后现代主义女权', '社会主义女权'],
+    answer: [1]
+  },
+  {
+    id: 14, type: 'single',
+    question: '以下哪一种言论不涉及性别刻板印象和性别歧视：',
+    options: [
+      '你居然懂这个？',
+      '地球没了女孩怎么转',
+      '女士优先',
+      '你再练下去肌肉就不好看了'
+    ],
+    answer: [1]
+  },
+  {
+    id: 15, type: 'single',
+    question: '某公司HR在面试女性时，询问其是否有结婚生育计划，但未向男性提出同等问题。这一行为：',
+    options: [
+      '是HR个人的职业素养问题，与制度无关',
+      '是将社会责任转嫁给女性的额外要求',
+      '是企业合理的风险评估，并不涉及歧视',
+      '可通过反歧视培训和法律罚款得到根本解决'
+    ],
+    answer: [1]
+  },
+  {
+    id: 16, type: 'single',
+    question: '家庭聚会时，妈妈在厨房忙碌，准备饭菜并招呼新来的客人随便坐，女儿在厨房给妈妈打下手，爸爸在与来的客人聊天，儿子在一旁给客人添茶，这其中谁付出的"情感劳动"最少？',
+    options: ['妈妈', '爸爸', '女儿', '儿子'],
+    answer: [1]
+  },
+  {
+    id: 17, type: 'single',
+    question: '"男性凝视"这个概念最初被女权主义用于分析哪个领域的性别权力关系？',
+    options: ['职场和政治', '家庭和暴力', '艺术和电影', '法律和制度'],
+    answer: [2]
+  },
+  {
+    id: 18, type: 'single',
+    question: '一位美女真人出镜在讲述一些自己发现的关于情感生活的自我感受和观点表达，热评第一是："美女叽里咕噜说什么呢，先亲一口！"这种情况代表着：',
+    options: [
+      '平台算法推流与网络用户素质参差不齐导致的随机现象',
+      '女性发表情感问题相关更容易获得来自主观情绪的回应',
+      '这是表达对她的喜欢和支持，并无主观恶意与实质恶意',
+      '这是在通过矮化来剥夺她表达的权力，贬低她的主体性'
+    ],
+    answer: [3]
+  },
+  // ---- 多选题 (19-25) ----
+  {
+    id: 19, type: 'multiple',
+    question: '以下哪些现象，按照激进女权主义的分析框架，属于父权制在"私领域"中的结构性体现？',
+    options: [
+      '女性承担更多无偿家务劳动',
+      '女性在性行为中更多扮演被动接受的角色',
+      '女性在生育后被称赞伟大的母亲',
+      '女性在婚姻中默认孩子跟爹姓',
+      '女性在职场中晋升比男同事慢'
+    ],
+    answer: [0, 1, 2, 3]
+  },
+  {
+    id: 20, type: 'multiple',
+    question: '激进女权主义在以下哪些议题上与跨性别权利运动存在矛盾？',
+    options: [
+      '通过废除法律中的性别条件来消除性别差异',
+      '跨性别女性进入女性专属空间的安全性争议',
+      '性别认同是否能够"自我声明"而无需医学诊断',
+      '对"女性"定义权的争夺',
+      'LGBTQ+ 群体是否受到系统性歧视'
+    ],
+    answer: [1, 2, 3]
+  },
+  {
+    id: 21, type: 'multiple',
+    question: '激进女权会更关注下面哪些议题？',
+    options: [
+      '推动动物保护议题',
+      '推动环境保护议题',
+      '城市基础设施议题',
+      '推动AI立法议题',
+      '推动禁烟立法议题'
+    ],
+    answer: [2, 3]
+  },
+  {
+    id: 22, type: 'multiple',
+    question: '激进女权主义与社会主义女权主义在以下哪些问题上存在实质性分歧？',
+    options: [
+      '是否承认资本主义加剧了对女性的剥削',
+      '阶级分析是否足以解释女性受压迫的全部机制',
+      '是否支持女性参与有酬劳动',
+      '家务劳动是否具有政治经济学意义',
+      '性别压迫是否可以独立于经济关系存在'
+    ],
+    answer: [1, 4]
+  },
+  {
+    id: 23, type: 'multiple',
+    question: '以下情景中，最容易被激进女权批评的个人选择有：',
+    options: [
+      '女性选择全职照顾子女而放弃职业发展',
+      '女性选择穿着露肤度高服装',
+      '女性选择在厌女公司内部推动改革而非离职',
+      '女性选择从事与性相关的工作',
+      '女性选择美容整形手术以符合主流审美标准'
+    ],
+    answer: [0, 3, 4]
+  },
+  {
+    id: 24, type: 'multiple',
+    question: '对女同女权分析正确的是：',
+    options: [
+      '女同女权是激进女权的其中一个分支',
+      '女同女权是女同性恋的女权观点',
+      '女同女权更容易实现性别分离实践',
+      '女同女权把女同的情感链接放在首位',
+      '女同女权批判异性恋制度对女性的压迫'
+    ],
+    answer: [0, 2, 4]
+  },
+  {
+    id: 25, type: 'multiple',
+    question: '某企业高层女性占比达到60%，以下哪些结论不能直接推出？',
+    options: [
+      '该情况不能替代结构分析',
+      '女性整体处境未获得改善',
+      '企业内部不存在父权机制',
+      '该企业已不存在性别歧视',
+      '企业一定是女性友好企业'
+    ],
+    answer: [2, 3, 4]
+  }
+];
+
+// ==================== 状态管理 ====================
+let currentIndex = 0;
+// userAnswers: null = 未作答; 单选/判断存索引数字; 多选存 Set 或数组
+let userAnswers = new Array(25).fill(null);
+
+function getUserAnswer(index) { return userAnswers[index]; }
+function setUserAnswer(index, val) { userAnswers[index] = val; }
+function isAnswered(index) {
+  const ans = userAnswers[index];
+  if (ans === null) return false;
+  if (questions[index].type === 'multiple') return ans.length > 0;
+  return true;
+}
+
+// ==================== 导航函数 ====================
+function showScreen(screenId) {
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('resultScreen').style.display = 'none';
+  document.getElementById('reviewScreen').style.display = 'none';
+  document.getElementById(screenId).style.display = 'flex';
+}
+
+function startQuiz() {
+  currentIndex = 0;
+  userAnswers = new Array(25).fill(null);
+  showScreen('quizScreen');
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (currentIndex > 0) {
+    saveCurrentAnswer();
+    currentIndex--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (currentIndex < 24) {
+    saveCurrentAnswer();
+    currentIndex++;
+    renderQuestion();
+  }
+}
+
+// ==================== 渲染当前题目 ====================
+function renderQuestion() {
+  const q = questions[currentIndex];
+  const userAns = getUserAnswer(currentIndex);
+
+  // 题号 + 进度
+  document.getElementById('quizCounter').textContent = `第 ${currentIndex + 1}/25 题`;
+  document.getElementById('progressBar').style.width = ((currentIndex + 1) / 25 * 100) + '%';
+
+  // 类型标签
+  const badge = document.getElementById('quizTypeBadge');
+  const typeNames = { judge: '判断', single: '单选', multiple: '多选' };
+  badge.textContent = typeNames[q.type];
+  badge.className = 'quiz-type-badge badge-' + q.type;
+
+  // 题目文字
+  document.getElementById('questionText').textContent = q.question;
+
+  // 选项
+  const list = document.getElementById('optionsList');
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  list.innerHTML = '';
+
+  q.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'option-item';
+    if (q.type === 'multiple') div.classList.add('multi-select');
+
+    // 判断选中状态
+    let isSelected = false;
+    if (q.type === 'multiple') {
+      isSelected = Array.isArray(userAns) && userAns.includes(i);
+    } else {
+      isSelected = (userAns === i);
+    }
+    if (isSelected) div.classList.add('selected');
+
+    div.innerHTML = `<span class="option-letter">${letters[i]}</span><span class="option-text">${opt}</span>`;
+
+    div.addEventListener('click', () => {
+      if (q.type === 'multiple') {
+        handleMultiSelect(currentIndex, i);
+      } else {
+        setUserAnswer(currentIndex, i);
+        renderQuestion();
+      }
+    });
+
+    list.appendChild(div);
+  });
+
+  // 导航按钮状态
+  document.getElementById('btnPrev').disabled = (currentIndex === 0);
+  document.getElementById('btnNext').disabled = (currentIndex === 24);
+}
+
+function handleMultiSelect(qIndex, optIndex) {
+  let ans = getUserAnswer(qIndex);
+  if (!Array.isArray(ans)) ans = [];
+  if (ans.includes(optIndex)) {
+    ans = ans.filter(a => a !== optIndex);
+  } else {
+    ans = [...ans, optIndex];
+  }
+  setUserAnswer(qIndex, ans);
+  renderQuestion();
+}
+
+function saveCurrentAnswer() {
+  // 渲染时答案已实时保存，无需额外操作
+}
+
+// ==================== 交卷逻辑 ====================
+function confirmSubmit() {
+  const unanswered = userAnswers.reduce((count, ans, i) => {
+    if (!isAnswered(i)) return count + 1;
+    return count;
+  }, 0);
+
+  const modalText = document.getElementById('modalText');
+  if (unanswered > 0) {
+    modalText.innerHTML = `还有 <strong>${unanswered}</strong> 道题未作答，未作答将视为答错。确定要交卷吗？`;
+  } else {
+    modalText.innerHTML = '你已经完成了全部题目，确定要交卷吗？';
+  }
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('show');
+}
+
+function submitQuiz() {
+  closeModal();
+  showResult();
+}
+
+// ==================== 评分 + 结果页 ====================
+let examResults = [];
+
+function arraysEqual(a, b) {
+  if (!Array.isArray(a) || !Array.isArray(b)) return false;
+  if (a.length !== b.length) return false;
+  const sortedA = [...a].sort();
+  const sortedB = [...b].sort();
+  return sortedA.every((v, i) => v === sortedB[i]);
+}
+
+function showResult() {
+  let correctCount = 0;
+  examResults = [];
+
+  questions.forEach((q, i) => {
+    const userAns = getUserAnswer(i);
+    let isCorrect = false;
+
+    if (q.type === 'multiple') {
+      isCorrect = arraysEqual(userAns || [], q.answer);
+    } else {
+      isCorrect = (userAns === q.answer[0]);
+    }
+
+    if (isCorrect) correctCount++;
+
+    examResults.push({
+      id: q.id,
+      type: q.type,
+      question: q.question,
+      options: q.options,
+      userAns: userAns,
+      correctAns: q.answer,
+      isCorrect: isCorrect
+    });
+  });
+
+  const score = correctCount * 4;
+
+  // 渲染分数头部
+  document.getElementById('resultScore').textContent = score;
+  const gradeEl = document.getElementById('resultGrade');
+
+  let gradeText, gradeClass;
+  if (score >= 90) { gradeText = '🏆 太厉害了！'; gradeClass = 'grade-great'; }
+  else if (score >= 72) { gradeText = '👍 相当不错！'; gradeClass = 'grade-good'; }
+  else if (score >= 52) { gradeText = '📖 继续加油！'; gradeClass = 'grade-ok'; }
+  else { gradeText = '🌱 再接再厉！'; gradeClass = 'grade-low'; }
+
+  gradeEl.textContent = gradeText;
+  gradeEl.className = 'result-grade ' + gradeClass;
+
+  document.getElementById('resultStats').textContent =
+    `共 25 题，答对 ${correctCount} 题，答错 ${25 - correctCount} 题`;
+
+  // 根据是否有错题调整按钮文案
+  const wrongCount = examResults.filter(r => !r.isCorrect).length;
+  const btnReview = document.getElementById('btnReviewWrong');
+  if (wrongCount === 0) {
+    btnReview.textContent = '全部正确 🎉';
+    btnReview.style.opacity = '0.6';
+    btnReview.onclick = null;
+  } else {
+    btnReview.textContent = `查看错题（${wrongCount}）`;
+    btnReview.style.opacity = '1';
+    btnReview.onclick = showReview;
+  }
+
+  showScreen('resultScreen');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showReview() {
+  const wrongResults = examResults.filter(r => !r.isCorrect);
+
+  document.getElementById('reviewTitle').textContent =
+    `错题回顾（共 ${wrongResults.length} 题）`;
+
+  const list = document.getElementById('reviewList');
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  const typeNames = { judge: '判断', single: '单选', multiple: '多选' };
+  list.innerHTML = '';
+
+  wrongResults.forEach(r => {
+    const div = document.createElement('div');
+    div.className = 'review-item wrong';
+
+    // 格式化用户答案
+    let userAnsText;
+    if (r.type === 'multiple') {
+      if (!r.userAns || r.userAns.length === 0) {
+        userAnsText = '<span style="color:#ccc;">未作答</span>';
+      } else {
+        userAnsText = r.userAns.map(i => letters[i]).join('、');
+      }
+    } else {
+      if (r.userAns === null || r.userAns === undefined) {
+        userAnsText = '<span style="color:#ccc;">未作答</span>';
+      } else {
+        userAnsText = letters[r.userAns] + '. ' + r.options[r.userAns];
+      }
+    }
+
+    // 格式化正确答案
+    let correctText;
+    if (r.type === 'multiple') {
+      correctText = r.correctAns.map(i => letters[i] + '. ' + r.options[i]).join('；');
+    } else {
+      correctText = letters[r.correctAns[0]] + '. ' + r.options[r.correctAns[0]];
+    }
+
+    div.innerHTML = `
+      <div class="review-header">
+        <span class="review-num">第 ${r.id} 题 · ${typeNames[r.type]}</span>
+        <span class="review-icon">❌</span>
+      </div>
+      <div class="review-q">${r.question}</div>
+      <div class="review-info">
+        你的答案：<span class="wrong-answer">${userAnsText}</span><br>
+        正确答案：<span class="correct-answer">${correctText}</span>
+      </div>
+    `;
+
+    list.appendChild(div);
+  });
+
+  showScreen('reviewScreen');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function backToScore() {
+  showScreen('resultScreen');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restartQuiz() {
+  currentIndex = 0;
+  userAnswers = new Array(25).fill(null);
+  showScreen('quizScreen');
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
